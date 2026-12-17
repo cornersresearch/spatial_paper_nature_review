@@ -1,0 +1,20 @@
+# if files are added or removed, the readme needs to be updated
+name: readme needs updating
+on: push
+
+jobs:
+  check-files:
+    runs-on: ubuntu-latest
+
+    steps:
+    # - name: Checkout repository
+    - uses: actions/checkout@v4
+      with: 
+        fetch-depth: 0
+
+    - name: Check added files
+      run: |
+        bash '.github/readme_needs_update.sh'
+      env:
+          CI_COMMIT_BEFORE_SHA: ${{ github.event.before }}
+          CI_COMMIT_SHA: ${{ github.event.after }}

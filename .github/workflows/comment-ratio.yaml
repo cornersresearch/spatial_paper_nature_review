@@ -1,0 +1,41 @@
+on: push
+
+name: Check code to comment ratio
+
+jobs:
+  comment-ratio:
+    runs-on: ubuntu-latest
+    container: python:3
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          pip install pandas tabulate
+          apt update
+          apt install cloc -y
+
+      - name: Verify cloc installation
+        run: which cloc
+        continue-on-error: false
+
+      - name: Configure safe Git directory
+        run: git config --global --add safe.directory $GITHUB_WORKSPACE
+
+      - name: Calculate comment to code ratio
+        run: |
+          cd $GITHUB_WORKSPACE
+          cloc --vcs=git --exclude-dir=renv,venv --exclude-lang=Markdown --by-percent=cm --json .
+
+      - name: Run cloc on src directory
+        run: |
+          cloc --vcs=git --exclude-dir=renv,venv --exclude-lang=Markdown --by-percent=cm --json .
+
+      - name: Calculate comment to code ratio
+        run: |
+          cd $GITHUB_WORKSPACE
+
+          python '.github/comment_ratio.py'
+
