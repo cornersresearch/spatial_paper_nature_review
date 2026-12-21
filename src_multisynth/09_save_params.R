@@ -11,6 +11,16 @@ if (!exists("full_output_path") || !dir.exists(full_output_path)) {
 
 params_file <- file.path(full_output_path, "params.txt")
 
+# The git commit is only recorded when the code is in a git repository. In a
+# copy without one (e.g. an unzipped download), git would print an error and
+# the commit line would be blank, so check first. FALSE also covers git not
+# being installed.
+in_git_repo <- isTRUE(tryCatch(
+  suppressWarnings(system("git rev-parse --is-inside-work-tree",
+                          intern = TRUE, ignore.stderr = TRUE)) == "true",
+  error = function(e) FALSE
+))
+
 sink(params_file)
 
 # tryCatch/finally makes sure sink() is always closed, even if something below
@@ -19,10 +29,12 @@ tryCatch({
 
   cat("Run saved:          ", format(Sys.time()), "\n")
   cat("Output folder:      ", basename(as.character(full_output_path)), "\n")
-  cat("Git commit:         ", tryCatch(system("git rev-parse HEAD", intern = TRUE),
-                                       error = function(e) "unavailable"), "\n")
-  cat("Uncommitted changes:", tryCatch(length(system("git status --porcelain", intern = TRUE)) > 0,
-                                       error = function(e) "unavailable"), "\n\n")
+  cat("Git commit:         ",
+      if (in_git_repo) system("git rev-parse HEAD", intern = TRUE) else "unavailable (not a git repository)",
+      "\n")
+  cat("Uncommitted changes:",
+      if (in_git_repo) length(system("git status --porcelain", intern = TRUE)) > 0 else "unknown",
+      "\n\n")
 
   cat("Parameters\n")
   cat("  kde_dir:         ", kde_dir, "\n")

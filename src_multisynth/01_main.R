@@ -75,7 +75,7 @@ hex_res <- 9
 
 # Set this to TRUE to fit models by geo groups with sub time cohorts (main
 # text); FALSE fits the citywide time-cohort model (supplement)
-fit_geo_groups <- FALSE
+fit_geo_groups <- TRUE
 
 # Set number minimum number of post intervention months available to be included
 # in the study

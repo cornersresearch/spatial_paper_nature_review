@@ -141,6 +141,14 @@ vignettes/*.pdf
 # R batch log files
 *.Rout
 
+# Project package libraries (src_kde/r_library/, src_multisynth/r_library/).
+# install_packages.R builds these on each machine, and the binaries are
+# specific to the operating system and R version, so they are never committed.
+r_library/
+
+# Word/Excel lock files (created while a .docx or .xlsx is open)
+~$*
+
 
 ## DATA FILES ##s
 # CSV

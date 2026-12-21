@@ -63,8 +63,8 @@ library(tictoc)
 # the affected points silently become NA and drop out of the KDE. Turning network
 # access off makes the transform the same on every machine, online or not.
 # (The grid shifts are centimeter-scale, far below the 1 m jitter and 200+ m
-# bandwidths.)
-sf_proj_network(FALSE)
+# bandwidths.) invisible() stops it printing its return value (character(0)).
+invisible(sf_proj_network(FALSE))
 
 
 # ---- Parameters --------------------------------------------------------------
