@@ -69,8 +69,8 @@ display_scale <- 1
 # Time-cohort model directories. Most figures use the geo-group data below,
 # but we still need the time-cohort models for the KDE trend plot and the
 # cohort-level ATT time series plots
-vr_time_cohort_dir_path <- "results/model_results/model_output_vr_2026-12-18_15-15"
-crimes_time_cohort_dir_path <- "results/model_results/model_output_crimes_2026-12-18_15-39"
+vr_time_cohort_dir_path <- "results/model_results/model_output_vr_2026-12-21_11-15"
+crimes_time_cohort_dir_path <- "results/model_results/model_output_crimes_2026-12-21_12-13"
 
 # Named list of dir paths -> dataset label, so we can iterate over both datasets
 time_cohort_dir_paths <- c(
@@ -79,8 +79,8 @@ time_cohort_dir_paths <- c(
 )
 
 # Geo-group model directories for each dataset. These contain our main results
-vr_geo_group_dir_path <- "results/model_results/model_output_vr_2026-12-18_14-31_geo_group"
-crimes_geo_group_dir_path <- "results/model_results/model_output_crimes_2026-12-18_14-37_geo_group"
+vr_geo_group_dir_path <- "results/model_results/model_output_vr_2026-12-21_11-46_geo_group"
+crimes_geo_group_dir_path <- "results/model_results/model_output_crimes_2026-12-21_12-31_geo_group"
 
 # Named list of dir paths -> dataset label, so we can iterate over both datasets
 geo_group_dir_paths <- c(
@@ -132,12 +132,12 @@ check_display_scale <- function(model_obj, scale = display_scale) {
 # The Time = NA row holds each column's post-period average, the same
 # convention summary()$att uses, so the two join on Time and Level.
 build_model_trajectories <- function(model_obj, scale = display_scale) {
-
+  
   check_display_scale(model_obj, scale)
-
+  
   tau <- predict(model_obj, att = TRUE)   # ATT; column 1 = Average, then each cohort
   y0  <- predict(model_obj, att = FALSE)  # synthetic control, same layout
-
+  
   grps       <- model_obj$grps                            # pre-period months per cohort
   n_hexes    <- sapply(grps, function(g) sum(model_obj$data$trt == g))
   d          <- ncol(model_obj$data$X)                    # pre-period months in the model
@@ -145,14 +145,14 @@ build_model_trajectories <- function(model_obj, scale = display_scale) {
   month_rows <- seq_len(n_rows - 1)
   levels     <- c("Average", as.character(model_obj$data$time[grps + 1]))
   times      <- c(month_rows - d - 1, NA)                 # same Time labels as summary()
-
+  
   # Unweighted control pool: mean of the never-treated hexes in each calendar
   # month, placed on each cohort's months-since-start axis over the same
   # months predict() reports for that cohort
   outcomes <- cbind(model_obj$data$X, model_obj$data$y)   # hexes x calendar months
   control_by_month <- colMeans(outcomes[!is.finite(model_obj$data$trt), , drop = FALSE],
                                na.rm = TRUE)
-
+  
   control <- vapply(seq_along(grps), function(j) {
     cal  <- grps[j] + 1 + times[month_rows]               # calendar month of each row
     vals <- rep(NA_real_, n_rows - 1)
@@ -161,7 +161,7 @@ build_model_trajectories <- function(model_obj, scale = display_scale) {
     c(vals, mean(vals[times[month_rows] >= 0], na.rm = TRUE))   # last row: post-period mean
   }, numeric(n_rows))
   control <- cbind(weighted_cohort_average(control, n_hexes), control)
-
+  
   tibble(
     Level       = rep(levels, each = n_rows),
     Time        = rep(times, times = length(levels)),
@@ -228,11 +228,11 @@ build_covariate_balance <- function(model_obj) {
   trt <- model_obj$data$trt                       # Inf = never treated
   w   <- model_obj$weights                        # hexes x cohorts; each column sums to 1
   n1  <- sapply(model_obj$grps, function(g) sum(trt == g))   # hexes per cohort
-
+  
   treated   <- colMeans(Z[is.finite(trt), , drop = FALSE], na.rm = TRUE)
   synthetic <- colSums(n1 * (t(w) %*% Z)) / sum(n1)
   pool      <- colMeans(Z[!is.finite(trt), , drop = FALSE], na.rm = TRUE)
-
+  
   tibble(
     covariate = colnames(Z),
     tx1       = 100 * treated,
@@ -272,41 +272,41 @@ build_balance_table <- function(demo_df, pre_density_df, dataset_label) {
 # Each iteration returns a list, unpacked into top-level objects below.
 
 geo_group_results <- map2(geo_group_dir_paths, names(geo_group_dir_paths), ~{
-
+  
   dir_path <- .x
   dataset_label <- .y
-
+  
   # Get every .rds file for this dataset's geo-group directory
   rds_files <- list.files(path = dir_path, pattern = "\\.rds$", full.names = TRUE)
-
+  
   # Match on file names only (basename()), since dir_path itself contains
   # words like "model" that would otherwise cause false matches
   rds_summary_files <- rds_files[str_detect(basename(rds_files), "^summary")]
-
+  
   # Restrict to model objects for our primary spec: h = 300, lambda = 80
   rds_model_files <- rds_files[
     str_detect(basename(rds_files), "^model") &
       str_detect(basename(rds_files), "h_300") &
       str_detect(basename(rds_files), "lambda_80")
   ]
-
+  
   # Read all summary RDS files into a named list, keyed by file name
   rds_summary_list <- lapply(rds_summary_files, readRDS)
   names(rds_summary_list) <- tools::file_path_sans_ext(basename(rds_summary_files))
-
+  
   # Read all model RDS files into a named list, keyed by geo-group letter
   rds_model_list <- lapply(rds_model_files, readRDS)
   names(rds_model_list) <- str_extract(basename(rds_model_files), "(?<=Group_)[A-Z]+") %>%
     {glue("Group {.}")}
-
+  
   # Read in the geo-group boundaries and dissolve each group's hexes into
   # a single polygon per group
   geo_group_sf_raw <- read_sf(glue("{dir_path}/geo_group.geojson"))
-
+  
   geo_group_sf <- geo_group_sf_raw %>%
     group_by(geo_group) %>%
     summarize(geometry = st_union(geometry), .groups = "drop")
-
+  
   # Stack every summary's $att data frame into one, parsing h/lambda/geo_group
   # from the file name and rescaling estimates for readability
   att_df <- map2_dfr(rds_summary_list, names(rds_summary_list),
@@ -324,16 +324,16 @@ geo_group_results <- map2(geo_group_dir_paths, names(geo_group_dir_paths), ~{
       Estimate = Estimate * display_scale,
       lower_bound = lower_bound * display_scale,
       upper_bound = upper_bound * display_scale,
-
+      
       # Order geo-groups alphabetically (A at top, D at bottom on plots)
       geo_group = factor(geo_group, levels = rev(sort(unique(geo_group)))),
-
+      
       # Flag statistically significant effects (CI doesn't cross zero)
       sig_effect = ifelse(sign(lower_bound) == sign(upper_bound), TRUE, FALSE),
-
+      
       dataset = dataset_label
     )
-
+  
   # Treated / synthetic / ATT / control-pool trajectories for each
   # geo-group's h = 300 model
   geo_group_trajectories <- map2_dfr(rds_model_list, names(rds_model_list), ~{
@@ -341,19 +341,19 @@ geo_group_results <- map2(geo_group_dir_paths, names(geo_group_dir_paths), ~{
       mutate(geo_group = as.character(.y))
   }) %>%
     mutate(dataset = dataset_label, h = 300)
-
+  
   # Attach the geo-group geometries to the ATT estimates
   geo_group_att_sf_piece <- left_join(geo_group_sf, att_df, by = "geo_group")
-
+  
   # Build a covariate balance table for each geo-group's model object
   geo_group_demo_df <- map2_dfr(rds_model_list, names(rds_model_list), ~{
     build_covariate_balance(.x) %>%
       mutate(geo_group = as.character(.y))
   }) %>%
     mutate(dataset = dataset_label)
-
+  
   list(sf = geo_group_att_sf_piece, demo = geo_group_demo_df, traj = geo_group_trajectories)
-
+  
 })
 
 
@@ -471,10 +471,10 @@ walk(time_cohort_models, check_display_scale)
 # Build the combined trend data: mean density by time, split by whether a
 # hex was ever treated ("Treatment") or never treated ("Control Pool")
 time_cohort_trend_df <- map2_dfr(time_cohort_models, names(time_cohort_models), ~{
-
+  
   model_obj <- .x
   dataset_label <- str_replace(.y, "and", "&")
-
+  
   model_obj$long_df %>%
     group_by(h3_address) %>%
     mutate(tx = ifelse(any(tx == 1), 1, 0)) %>%
@@ -487,7 +487,7 @@ time_cohort_trend_df <- map2_dfr(time_cohort_models, names(time_cohort_models), 
       # Convert months-since-start into an actual calendar date
       date = ymd(analysis_start_date) + months(time - 1)
     )
-
+  
 })
 
 # Reference dates for external events shown as dashed lines on the trend plot
@@ -548,18 +548,18 @@ ggsave(glue("{figs_path}/time_cohort_trend_plot.png"), time_cohort_trend_plot, h
 # Read in the main time-cohort summary object for each dataset
 # (h = 300, lambda = 80 — our primary spatial/temporal bandwidth spec)
 time_cohort_summaries <- map(time_cohort_dir_paths, ~{
-
+  
   rds_files <- list.files(path = .x, pattern = "\\.rds$", full.names = TRUE)
-
+  
   # Restrict to the summary file for h = 300, lambda = 80
   summary_file <- rds_files[
     str_detect(basename(rds_files), "^summary") &
       str_detect(basename(rds_files), "h_300") &
       str_detect(basename(rds_files), "lambda_80")
   ]
-
+  
   readRDS(summary_file)
-
+  
 })
 names(time_cohort_summaries) <- names(time_cohort_dir_paths)
 
