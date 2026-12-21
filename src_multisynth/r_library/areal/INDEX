@@ -1,0 +1,14 @@
+ar_stl_asthma           Asthma in St. Louis by Census Tract, 2017
+ar_stl_race             Race in St. Louis by Census Tract, 2017
+ar_stl_wards            Ward Boundaries in St. Louis, 2010
+ar_stl_wardsClipped     Clipped Ward Boundaries in St. Louis, 2010
+ar_tessellate           Create Tessellations From SF Object
+ar_validate             Validating Data for Interpolation
+aw_aggregate            Aggregate Estimates Based on Target ID
+aw_calculate            Calculate Estimated Population
+aw_interpolate          Interpolate Values
+aw_intersect            Intersect Source and Target Data
+aw_preview_weights      Preview Areal Weights
+aw_total                Calculate Total Area
+aw_verify               Verify Correct Extensive-Sum Interpolation
+aw_weight               Calculate Areal Weight

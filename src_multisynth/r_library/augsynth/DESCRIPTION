@@ -1,0 +1,30 @@
+Package: augsynth
+Title: The Augmented Synthetic Control Method
+Version: 0.2.0
+Authors@R: person("Eli", "Ben-Michael", email = "ebenmichael@berkeley.edu", role = c("aut", "cre"))
+Description: A package implementing the Augmented Synthetic Controls Method.
+Depends: R (>= 3.5.0)
+Imports: dplyr, tidyr, magrittr, ggplot2, MASS, Formula, Matrix, osqp
+        (>= 1.0.0), rlang, purrr, FNN, scales
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Suggests: testthat, gsynth (>= 1.3.0), knitr, rmarkdown, kableExtra,
+        ggrepel, Synth, glue, tidyverse
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.0
+RemoteType: github
+RemoteHost: api.github.com
+RemoteRepo: augsynth
+RemoteUsername: ebenmichael
+RemoteRef: 7e70072232fe75057aa8b5d7af08c7e1aef53ae8
+RemoteSha: 7e70072232fe75057aa8b5d7af08c7e1aef53ae8
+GithubRepo: augsynth
+GithubUsername: ebenmichael
+GithubRef: 7e70072232fe75057aa8b5d7af08c7e1aef53ae8
+GithubSHA1: 7e70072232fe75057aa8b5d7af08c7e1aef53ae8
+NeedsCompilation: no
+Packaged: 2026-12-18 21:11:02 UTC; ayw1327
+Author: Eli Ben-Michael [aut, cre]
+Maintainer: Eli Ben-Michael <ebenmichael@berkeley.edu>
+Built: R 4.4.1; ; 2026-12-18 21:11:03 UTC; unix

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head><title>R: Access Uber's H3 Library</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container">
+<h1> Access Uber's H3 Library
+<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]" />
+</h1>
+<hr/>
+<div style="text-align: center;">
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]" /></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]" /></a>
+</div><h2>Documentation for package &lsquo;h3jsr&rsquo; version 1.3.1</h2>
+
+<ul><li><a href="../DESCRIPTION">DESCRIPTION file</a>.</li>
+<li><a href="../doc/index.html">User guides, package vignettes and other documentation.</a></li>
+<li><a href="../NEWS">Package NEWS</a>.</li>
+</ul>
+
+<h2>Help Pages</h2>
+
+
+<table style="width: 100%;">
+<tr><td style="width: 25%;"><a href="h3jsr-package.html">h3jsr-package</a></td>
+<td>h3jsr: Access Uber's H3 library</td></tr>
+<tr><td style="width: 25%;"><a href="are_neighbours.html">are_neighbours</a></td>
+<td>check if H3 cells are neighbours</td></tr>
+<tr><td style="width: 25%;"><a href="cells_to_multipolygon.html">cells_to_multipolygon</a></td>
+<td>Get geometry for a set of H3 cells</td></tr>
+<tr><td style="width: 25%;"><a href="cell_area.html">cell_area</a></td>
+<td>Get exact cell area</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_childpos.html">cell_to_childpos</a></td>
+<td>Cell to Child position</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_children_size.html">cell_to_children_size</a></td>
+<td>Cell to children size</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_line.html">cell_to_line</a></td>
+<td>Convert H3 cell indexes to a line</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_line.html">cell_to_line.character</a></td>
+<td>Convert H3 cell indexes to a line</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_line.html">cell_to_line.data.frame</a></td>
+<td>Convert H3 cell indexes to a line</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_line.html">cell_to_line.list</a></td>
+<td>Convert H3 cell indexes to a line</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_point.html">cell_to_point</a></td>
+<td>Convert H3 cell index to point location</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_polygon.html">cell_to_polygon</a></td>
+<td>Get the boundary of an H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="cell_to_splitlong.html">cell_to_splitlong</a></td>
+<td>H3 cell to split long</td></tr>
+<tr><td style="width: 25%;"><a href="childpos_to_cell.html">childpos_to_cell</a></td>
+<td>Child position to cell</td></tr>
+<tr><td style="width: 25%;"><a href="compact.html">compact</a></td>
+<td>Compact H3 cells</td></tr>
+<tr><td style="width: 25%;"><a href="degs_to_rads.html">degs_to_rads</a></td>
+<td>Convert degrees to radians</td></tr>
+<tr><td style="width: 25%;"><a href="edge_length.html">edge_length</a></td>
+<td>Get exact cell edge length</td></tr>
+<tr><td style="width: 25%;"><a href="get_base_cell.html">get_base_cell</a></td>
+<td>get the base cell of an H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="get_cell_vertex.html">get_cell_vertex</a></td>
+<td>Get a vertex index</td></tr>
+<tr><td style="width: 25%;"><a href="get_cell_vertexes.html">get_cell_vertexes</a></td>
+<td>Get all vertex indexes</td></tr>
+<tr><td style="width: 25%;"><a href="get_centerchild.html">get_centerchild</a></td>
+<td>get central child H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="get_children.html">get_children</a></td>
+<td>get child H3 cell indices</td></tr>
+<tr><td style="width: 25%;"><a href="get_disk.html">get_disk</a></td>
+<td>Get nearby H3 cell indices</td></tr>
+<tr><td style="width: 25%;"><a href="get_disk_list.html">get_disk_list</a></td>
+<td>Get nearby H3 cell indexes separated by distance</td></tr>
+<tr><td style="width: 25%;"><a href="get_faces.html">get_faces</a></td>
+<td>get the icosahedron faces of an H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="get_gcdist.html">get_gcdist</a></td>
+<td>Great circle distance</td></tr>
+<tr><td style="width: 25%;"><a href="get_local_cell.html">get_local_cell</a></td>
+<td>Get H3 cell from local i, j coordinates</td></tr>
+<tr><td style="width: 25%;"><a href="get_local_ij.html">get_local_ij</a></td>
+<td>Get local i, j coordinates</td></tr>
+<tr><td style="width: 25%;"><a href="get_parent.html">get_parent</a></td>
+<td>get parent H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="get_pentagons.html">get_pentagons</a></td>
+<td>get the pentagon indices for an H3 resolution</td></tr>
+<tr><td style="width: 25%;"><a href="get_res.html">get_res</a></td>
+<td>get the resolution of an H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="get_res0.html">get_res0</a></td>
+<td>Get resolution 0 indexes</td></tr>
+<tr><td style="width: 25%;"><a href="get_ring.html">get_ring</a></td>
+<td>Get a ring of H3 cell indexes</td></tr>
+<tr><td style="width: 25%;"><a href="get_uddest.html">get_uddest</a></td>
+<td>Get destination cell from directed edge</td></tr>
+<tr><td style="width: 25%;"><a href="get_udedge.html">get_udedge</a></td>
+<td>Get a unidirectional edge index</td></tr>
+<tr><td style="width: 25%;"><a href="get_udedges.html">get_udedges</a></td>
+<td>Get all directed edge indexes for a given H3 cell</td></tr>
+<tr><td style="width: 25%;"><a href="get_udends.html">get_udends</a></td>
+<td>Get origin and destination indexes of directed edge</td></tr>
+<tr><td style="width: 25%;"><a href="get_udorigin.html">get_udorigin</a></td>
+<td>Get origin cell index from directed edge</td></tr>
+<tr><td style="width: 25%;"><a href="grid_distance.html">grid_distance</a></td>
+<td>Grid distance between H3 cells</td></tr>
+<tr><td style="width: 25%;"><a href="grid_path.html">grid_path</a></td>
+<td>Path between H3 cells</td></tr>
+<tr><td style="width: 25%;"><a href="h3jsr-package.html">h3jsr</a></td>
+<td>h3jsr: Access Uber's H3 library</td></tr>
+<tr><td style="width: 25%;"><a href="h3_info_table.html">h3_info_table</a></td>
+<td>H3 index utility information table</td></tr>
+<tr><td style="width: 25%;"><a href="is_pentagon.html">is_pentagon</a></td>
+<td>check if H3 cell index is a pentagon</td></tr>
+<tr><td style="width: 25%;"><a href="is_rc3.html">is_rc3</a></td>
+<td>check if H3 cell index is in a Class III resolution</td></tr>
+<tr><td style="width: 25%;"><a href="is_valid.html">is_valid</a></td>
+<td>check H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="is_valid_edge.html">is_valid_edge</a></td>
+<td>Check H3 unidirectional edge index</td></tr>
+<tr><td style="width: 25%;"><a href="is_valid_vertex.html">is_valid_vertex</a></td>
+<td>check H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="num_cells.html">num_cells</a></td>
+<td>Get total H3 cells</td></tr>
+<tr><td style="width: 25%;"><a href="point_to_cell.html">point_to_cell</a></td>
+<td>Convert point location to H3 cell index</td></tr>
+<tr><td style="width: 25%;"><a href="polygon_to_cells.html">polygon_to_cells</a></td>
+<td>Get H3 cell index within a polygon</td></tr>
+<tr><td style="width: 25%;"><a href="rads_to_degs.html">rads_to_degs</a></td>
+<td>Convert radians to degrees</td></tr>
+<tr><td style="width: 25%;"><a href="res_area.html">res_area</a></td>
+<td>Get average cell area</td></tr>
+<tr><td style="width: 25%;"><a href="res_cendist.html">res_cendist</a></td>
+<td>Get average distance between H3 cell centers</td></tr>
+<tr><td style="width: 25%;"><a href="res_length.html">res_length</a></td>
+<td>Get average cell edge length</td></tr>
+<tr><td style="width: 25%;"><a href="splitlong_to_cell.html">splitlong_to_cell</a></td>
+<td>Split long to H3 cell</td></tr>
+<tr><td style="width: 25%;"><a href="udedge_to_line.html">udedge_to_line</a></td>
+<td>Get the geometry of an H3 edge</td></tr>
+<tr><td style="width: 25%;"><a href="uncompact.html">uncompact</a></td>
+<td>Uncompact H3 cell indices</td></tr>
+<tr><td style="width: 25%;"><a href="vertex_to_point.html">vertex_to_point</a></td>
+<td>Convert H3 cell vertex index to point location</td></tr>
+</table>
+</div></body></html>

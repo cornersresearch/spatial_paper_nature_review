@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>2. Summarizing categorical data</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">2. Summarizing categorical data</h1>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>This vignette builds upon the sample data for São Miguel (introduced
+in <a href="vig1_population.html">the previous vignette</a>) to
+demonstrate the use of <code>exactextractr</code> with categorical land
+cover data. A sample of the <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">CORINE
+2018</a> raster dataset is included in <code>exactextractr</code>.</p>
+<p>As in the previous vignette, the following packages are used:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(exactextractr)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(raster)</span></code></pre></div>
+</div>
+<div id="loading-the-sample-data" class="section level2">
+<h2>Loading the sample data</h2>
+<p>First, we load the CORINE land cover data and the <em>concelho</em>
+boundaries.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>clc <span class="ot">&lt;-</span> <span class="fu">raster</span>(<span class="fu">system.file</span>(<span class="st">&#39;sao_miguel/clc2018_v2020_20u1.tif&#39;</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>                     <span class="at">package =</span> <span class="st">&#39;exactextractr&#39;</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>concelhos <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">system.file</span>(<span class="st">&#39;sao_miguel/concelhos.gpkg&#39;</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>                                 <span class="at">package =</span> <span class="st">&#39;exactextractr&#39;</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>                     <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p><img src="data:image/png;base64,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" /><!-- --></p>
+<p>The land cover class descriptions are provided in a separate DBF
+file. We read this in to a data frame, then use <code>levels()</code> to
+associate the class descriptions with the raster.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>clc_classes <span class="ot">&lt;-</span> foreign<span class="sc">::</span><span class="fu">read.dbf</span>(<span class="fu">system.file</span>(<span class="st">&#39;sao_miguel/clc2018_v2020_20u1.tif.vat.dbf&#39;</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>                                             <span class="at">package =</span> <span class="st">&#39;exactextractr&#39;</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>                                 <span class="at">as.is =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="at">value =</span> Value,</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>                <span class="at">landcov =</span> LABEL3)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="fu">levels</span>(clc) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">data.frame</span>(<span class="at">ID =</span> clc_classes<span class="sc">$</span>value,</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>                               <span class="at">landcov =</span> clc_classes<span class="sc">$</span>landcov))</span></code></pre></div>
+<p>This association provides us with a way to look up the description
+for a given ID. Alternatively, we can relate the values using
+<code>merge</code> or a `<code>dplyr</code> join.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">factorValues</span>(clc, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">18</span>, <span class="dv">24</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;                      landcov</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; 1 Discontinuous urban fabric</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; 2                   Pastures</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 3          Coniferous forest</span></span></code></pre></div>
+</div>
+<div id="summarizing-land-cover-classifications" class="section level2">
+<h2>Summarizing land cover classifications</h2>
+<p>One of the most basic questions we might ask is which land cover
+classification is predominant in each <em>concelho</em>. We can do this
+with the built-in <code>mode</code> summary operation. The
+<code>minority</code> and <code>variety</code> operations are also
+applicable to categorical data and provide the least-common
+classification and number of distinct classifications, respectively.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>landcov_mode <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(clc, concelhos, <span class="st">&#39;mode&#39;</span>, </span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>                              <span class="at">append_cols =</span> <span class="st">&#39;name&#39;</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="fu">inner_join</span>(clc_classes, <span class="at">by=</span><span class="fu">c</span>(<span class="at">mode =</span> <span class="st">&#39;value&#39;</span>))</span></code></pre></div>
+<table>
+<colgroup>
+<col width="19%" />
+<col width="80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">name</th>
+<th align="left">landcov</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Lagoa</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="even">
+<td align="left">Nordeste</td>
+<td align="left">Coniferous forest</td>
+</tr>
+<tr class="odd">
+<td align="left">Ponta Delgada</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Povoação</td>
+<td align="left">Broad-leaved forest</td>
+</tr>
+<tr class="odd">
+<td align="left">Ribeira Grande</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="even">
+<td align="left">Vila Franca do Campo</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+</tbody>
+</table>
+<div id="summary-functions" class="section level3">
+<h3>Summary functions</h3>
+<p>While <code>mode</code> provides a handy way to see the most common
+land cover category, we need to write a custom summary function if we
+want to see the frequency of different land cover types in an area.</p>
+<p>Summary functions are called once per feature from the input
+<code>sf</code> object. They can return either:</p>
+<ul>
+<li><p>a scalar, in which case the return value of
+<code>exact_extract</code> will be a vector whose entries correspond
+with the rows of the input <code>sf</code> object, or</p></li>
+<li><p>a data frame, in which case <code>exact_extract</code> will
+return a rowwise combination of the data frames for each feature. If the
+data frame returned by the summary function will have than a single row,
+it is useful for some identifying information to be included in the
+returned data frame.</p></li>
+</ul>
+<p>If we are going to perform typical data frame operations on the
+raster values and coverage fractions, it can be more convenient for the
+summary function to accept a single data frame argument, instead of
+separate arguments for the cell values and coverage fractions. This
+behavior can be enabled with the <code>summarize_df</code> argument.</p>
+<p>Using this method, we can calculate the fraction of each
+<em>concelho</em> that is covered by each land cover category:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>landcov_fracs <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(clc, concelhos, <span class="cf">function</span>(df) {</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  df <span class="sc">%&gt;%</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">frac_total =</span> coverage_fraction <span class="sc">/</span> <span class="fu">sum</span>(coverage_fraction)) <span class="sc">%&gt;%</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>    <span class="fu">group_by</span>(name, value) <span class="sc">%&gt;%</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">freq =</span> <span class="fu">sum</span>(frac_total))</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>}, <span class="at">summarize_df =</span> <span class="cn">TRUE</span>, <span class="at">include_cols =</span> <span class="st">&#39;name&#39;</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<p>Here we use the <code>include_cols</code> argument here to include
+the <code>name</code> column from <code>concelhos</code> in the data
+frame passed to the summary function. (Although the value of
+<code>name</code> will be the same for all rows in <code>df</code>, we
+include <code>name</code> in the <code>group_by</code> expression so
+that it is not removed by <code>summarize</code>.) Other similar
+arguments include <code>include_xy</code> to get the cell center
+coordinates, <code>include_area</code> to get the cell area, and
+<code>include_cell</code> to get the cell index used by the
+<code>raster</code> package.</p>
+<p>This provides us with a correspondence between each numeric land
+cover category and its frequency in each <em>concelho</em>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">head</span>(landcov_fracs)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 3</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; # Groups:   name [1]</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt;   name  value    freq</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt; &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 1 Lagoa     2 0.0630 </span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 2 Lagoa     3 0.0136 </span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 3 Lagoa     7 0.00659</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 4 Lagoa     9 0.00637</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 5 Lagoa    12 0.170  </span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; 6 Lagoa    18 0.154</span></span></code></pre></div>
+<p>Joining this table to <code>clc_classes</code>, we can associate the
+descriptions with the numeric types and view the three most common land
+cover classes in each <em>concelho</em>:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>landcov_fracs <span class="sc">%&gt;%</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="fu">inner_join</span>(clc_classes, <span class="at">by =</span> <span class="st">&#39;value&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="fu">group_by</span>(name) <span class="sc">%&gt;%</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(freq)) <span class="sc">%&gt;%</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">freq =</span> <span class="fu">sprintf</span>(<span class="st">&#39;%0.1f%%&#39;</span>, <span class="dv">100</span><span class="sc">*</span>freq)) <span class="sc">%&gt;%</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table>
+<colgroup>
+<col width="17%" />
+<col width="5%" />
+<col width="5%" />
+<col width="72%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">name</th>
+<th align="right">value</th>
+<th align="left">freq</th>
+<th align="left">landcov</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Lagoa</td>
+<td align="right">21</td>
+<td align="left">26.8%</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="even">
+<td align="left">Lagoa</td>
+<td align="right">12</td>
+<td align="left">17.0%</td>
+<td align="left">Non-irrigated arable land</td>
+</tr>
+<tr class="odd">
+<td align="left">Lagoa</td>
+<td align="right">20</td>
+<td align="left">15.6%</td>
+<td align="left">Complex cultivation patterns</td>
+</tr>
+<tr class="even">
+<td align="left">Nordeste</td>
+<td align="right">24</td>
+<td align="left">24.3%</td>
+<td align="left">Coniferous forest</td>
+</tr>
+<tr class="odd">
+<td align="left">Nordeste</td>
+<td align="right">18</td>
+<td align="left">22.5%</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Nordeste</td>
+<td align="right">21</td>
+<td align="left">14.2%</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Ponta Delgada</td>
+<td align="right">18</td>
+<td align="left">29.9%</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Ponta Delgada</td>
+<td align="right">21</td>
+<td align="left">26.5%</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Ponta Delgada</td>
+<td align="right">12</td>
+<td align="left">11.3%</td>
+<td align="left">Non-irrigated arable land</td>
+</tr>
+<tr class="even">
+<td align="left">Povoação</td>
+<td align="right">23</td>
+<td align="left">24.2%</td>
+<td align="left">Broad-leaved forest</td>
+</tr>
+<tr class="odd">
+<td align="left">Povoação</td>
+<td align="right">18</td>
+<td align="left">20.1%</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Povoação</td>
+<td align="right">21</td>
+<td align="left">16.7%</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Ribeira Grande</td>
+<td align="right">21</td>
+<td align="left">25.1%</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="even">
+<td align="left">Ribeira Grande</td>
+<td align="right">18</td>
+<td align="left">22.7%</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="odd">
+<td align="left">Ribeira Grande</td>
+<td align="right">12</td>
+<td align="left">16.4%</td>
+<td align="left">Non-irrigated arable land</td>
+</tr>
+<tr class="even">
+<td align="left">Vila Franca do Campo</td>
+<td align="right">21</td>
+<td align="left">36.0%</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Vila Franca do Campo</td>
+<td align="right">18</td>
+<td align="left">15.5%</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Vila Franca do Campo</td>
+<td align="right">27</td>
+<td align="left">15.0%</td>
+<td align="left">Moors and heathland</td>
+</tr>
+</tbody>
+</table>
+<p>Similarly, we can find the top land covers by area:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>landcov_areas <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(clc, concelhos, <span class="cf">function</span>(df) {</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  df <span class="sc">%&gt;%</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>    <span class="fu">group_by</span>(name, value) <span class="sc">%&gt;%</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">area_km2 =</span> <span class="fu">sum</span>(coverage_area) <span class="sc">/</span> <span class="fl">1e6</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>}, <span class="at">summarize_df =</span> <span class="cn">TRUE</span>, <span class="at">coverage_area =</span> <span class="cn">TRUE</span>, <span class="at">include_cols =</span> <span class="st">&#39;name&#39;</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<table>
+<colgroup>
+<col width="17%" />
+<col width="8%" />
+<col width="73%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">name</th>
+<th align="right">area_km2</th>
+<th align="left">landcov</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Lagoa</td>
+<td align="right">12.243526</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="even">
+<td align="left">Lagoa</td>
+<td align="right">7.749522</td>
+<td align="left">Non-irrigated arable land</td>
+</tr>
+<tr class="odd">
+<td align="left">Lagoa</td>
+<td align="right">7.129778</td>
+<td align="left">Complex cultivation patterns</td>
+</tr>
+<tr class="even">
+<td align="left">Nordeste</td>
+<td align="right">24.662020</td>
+<td align="left">Coniferous forest</td>
+</tr>
+<tr class="odd">
+<td align="left">Nordeste</td>
+<td align="right">22.832392</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Nordeste</td>
+<td align="right">14.404089</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Ponta Delgada</td>
+<td align="right">69.843899</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Ponta Delgada</td>
+<td align="right">61.752290</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Ponta Delgada</td>
+<td align="right">26.315411</td>
+<td align="left">Non-irrigated arable land</td>
+</tr>
+<tr class="even">
+<td align="left">Povoação</td>
+<td align="right">25.798260</td>
+<td align="left">Broad-leaved forest</td>
+</tr>
+<tr class="odd">
+<td align="left">Povoação</td>
+<td align="right">21.438728</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Povoação</td>
+<td align="right">17.821336</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Ribeira Grande</td>
+<td align="right">45.394998</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="even">
+<td align="left">Ribeira Grande</td>
+<td align="right">40.902179</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="odd">
+<td align="left">Ribeira Grande</td>
+<td align="right">29.625931</td>
+<td align="left">Non-irrigated arable land</td>
+</tr>
+<tr class="even">
+<td align="left">Vila Franca do Campo</td>
+<td align="right">28.120871</td>
+<td align="left">Land principally occupied by agriculture, with
+significant areas of natural vegetation</td>
+</tr>
+<tr class="odd">
+<td align="left">Vila Franca do Campo</td>
+<td align="right">12.081576</td>
+<td align="left">Pastures</td>
+</tr>
+<tr class="even">
+<td align="left">Vila Franca do Campo</td>
+<td align="right">11.681901</td>
+<td align="left">Moors and heathland</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="summarizing-population-land-cover" class="section level2">
+<h2>Summarizing population land cover</h2>
+<p>One extension of the analysis above is to see which land covers are
+associated with human population in a given <em>concelho</em>. Is the
+population primary urban or rural?</p>
+<p>As described in the previous vignette, the population density raster
+provides the most robust results in the presence of partially-covered
+pixels.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>pop_density <span class="ot">&lt;-</span> <span class="fu">raster</span>(<span class="fu">system.file</span>(<span class="st">&#39;sao_miguel/gpw_v411_2020_density_2020.tif&#39;</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>                                  <span class="at">package =</span> <span class="st">&#39;exactextractr&#39;</span>))</span></code></pre></div>
+<p>We are able to perform this analysis because the CORINE sample
+distributed with <code>exactextractr</code> has been reprojected from
+its native Lambert Equal Area projection into geographic coordinates
+consistent with GPW. Otherwise, working with multiple rasters in
+different projections requires transformation to a common grid using
+tools such as <code>raster::projectRaster</code> or the
+<code>gdalwarp</code> command-line utility.</p>
+<p>Very little about the call to <code>exact_extract</code> requires
+changing to incorporate population. We set
+<code>weights = pop_density</code> and, since we are using the
+<code>summarize_df</code> option, a column called <code>weight</code>
+will be added to the data frame passed to the summary function. We also
+set <code>coverage_area = TRUE</code> so that we can multiply the
+density by the covered pixel area to get a population count.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>landcov_pop_areas <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(clc, concelhos, <span class="cf">function</span>(df) {</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  df <span class="sc">%&gt;%</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>    <span class="fu">group_by</span>(name, value) <span class="sc">%&gt;%</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">pop =</span> <span class="fu">sum</span>(coverage_area <span class="sc">*</span> weight <span class="sc">/</span> <span class="fl">1e6</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">pop_frac =</span> pop <span class="sc">/</span> <span class="fu">sum</span>(pop))</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>}, <span class="at">weights =</span> pop_density, <span class="at">coverage_area =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>   <span class="at">summarize_df =</span> <span class="cn">TRUE</span>, <span class="at">include_cols =</span> <span class="st">&#39;name&#39;</span>)</span></code></pre></div>
+<p>Looking at the highest-population land cover type in each
+<em>concelho</em>, we can can see that the western/central
+<em>concelhos</em> of Lagoa, Ponta Delgada, Ribeira Grande, and Vila
+Franca do Campo have a more urban population than Nordeste or Povoação
+to the east.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">name</th>
+<th align="left">landcov</th>
+<th align="right">pop</th>
+<th align="right">pop_frac</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Lagoa</td>
+<td align="left">Discontinuous urban fabric</td>
+<td align="right">6548</td>
+<td align="right">0.415</td>
+</tr>
+<tr class="even">
+<td align="left">Nordeste</td>
+<td align="left">Complex cultivation patterns</td>
+<td align="right">1280</td>
+<td align="right">0.282</td>
+</tr>
+<tr class="odd">
+<td align="left">Ponta Delgada</td>
+<td align="left">Discontinuous urban fabric</td>
+<td align="right">27224</td>
+<td align="right">0.381</td>
+</tr>
+<tr class="even">
+<td align="left">Povoação</td>
+<td align="left">Complex cultivation patterns</td>
+<td align="right">1568</td>
+<td align="right">0.261</td>
+</tr>
+<tr class="odd">
+<td align="left">Ribeira Grande</td>
+<td align="left">Discontinuous urban fabric</td>
+<td align="right">13497</td>
+<td align="right">0.374</td>
+</tr>
+<tr class="even">
+<td align="left">Vila Franca do Campo</td>
+<td align="left">Discontinuous urban fabric</td>
+<td align="right">4442</td>
+<td align="right">0.377</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

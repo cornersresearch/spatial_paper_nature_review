@@ -1,0 +1,76 @@
+RMSPE                   RMSPE for treated unit
+add_inference           Add inference to augsynth object
+augsynth                Fit Augmented SCM
+augsynth-package        augsynth
+augsynth_multiout       Fit Augmented SCM with multiple outcomes
+bootstrap_methods       Bootstrap Functions
+check_data_stag         Check that we can actually run multisynth on
+                        the data
+conformal_inf           Conformal inference procedure to compute
+                        p-values and point-wise confidence intervals
+conformal_inf_linear    Conformal inference procedure to compute a
+                        confidence interval for a linear in time effect
+conformal_inf_multiout
+                        Conformal inference procedure to compute
+                        p-values and point-wise confidence intervals
+covariate_balance_table
+                        Make covariate balance table.
+dim.multisynth          Number of units in multisynth
+donor_table             Return a summary data frame donor units used in
+                        the model with their synthetic weights.
+is.augsynth             Methods for accessing details of augsynth
+                        result object (of class augsynth)
+is_summary_augsynth     Methods for accessing details of
+                        summary.augsynth object
+jackknife_se_single     Estimate standard errors for single ASCM with
+                        the jackknife Do this for ridge-augmented synth
+kansas                  Economic indicators for US states from
+                        1990-2016
+multisynth              Fit staggered synth
+n_unit                  Number of time points in fit data
+permutation_plot        Generate a placebo plot for permutation-based
+                        inference
+placebo_distribution    Get placebo distribution
+plot.augsynth           Plot function for augsynth
+plot.augsynth_multiout
+                        Plot function for summary function for augsynth
+plot.multisynth         Plot function for multisynth
+plot.summary.augsynth   Plot results from summarized augsynth
+plot.summary.augsynth_multiout
+                        Plot function for summary function for augsynth
+plot.summary.multisynth
+                        Plot function for summary function for
+                        multisynth
+plot_augsynth_results   Plot results from an augsynth fit or summary
+predict.augsynth        Get prediction of ATT or average outcome under
+                        control
+predict.augsynth_multiout
+                        Get prediction of ATT or average outcome under
+                        control
+predict.multisynth      Get prediction of average outcome under control
+                        or ATT
+print.augsynth          Print function for augsynth
+print.augsynth_multiout
+                        Print function for augsynth
+print.multisynth        Print function for multisynth
+print.summary.augsynth
+                        Print function for summary function for
+                        augsynth
+print.summary.augsynth_multiout
+                        Print function for summary function for
+                        augsynth
+print.summary.multisynth
+                        Print function for summary function for
+                        multisynth
+single_augsynth         Fit Augmented SCM
+summary.augsynth        Summary function for augsynth
+summary.augsynth_multiout
+                        Summary function for augsynth
+summary.multisynth      Summary function for multisynth
+time_jackknife_plus     Jackknife+ algorithm over time
+time_jackknife_plus_multiout
+                        Jackknife+ algorithm over time
+treated_table           Return a summary data frame for the treated
+                        unit
+update_augsynth         Return a new augsynth object with specified
+                        donor units removed

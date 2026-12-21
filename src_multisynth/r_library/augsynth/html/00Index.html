@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head><title>R: The Augmented Synthetic Control Method</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container">
+<h1> The Augmented Synthetic Control Method
+<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]" />
+</h1>
+<hr/>
+<div style="text-align: center;">
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]" /></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]" /></a>
+</div><h2>Documentation for package &lsquo;augsynth&rsquo; version 0.2.0</h2>
+
+<ul><li><a href="../DESCRIPTION">DESCRIPTION file</a>.</li>
+</ul>
+
+<h2>Help Pages</h2>
+
+
+<table style="width: 100%;">
+<tr><td style="width: 25%;"><a href="augsynth-package.html">augsynth-package</a></td>
+<td>augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="add_inference.html">add_inference</a></td>
+<td>Add inference to augsynth object</td></tr>
+<tr><td style="width: 25%;"><a href="augsynth.html">augsynth</a></td>
+<td>Fit Augmented SCM</td></tr>
+<tr><td style="width: 25%;"><a href="augsynth_multiout.html">augsynth_multiout</a></td>
+<td>Fit Augmented SCM with multiple outcomes</td></tr>
+<tr><td style="width: 25%;"><a href="bootstrap_methods.html">bootstrap_methods</a></td>
+<td>Bootstrap Functions</td></tr>
+<tr><td style="width: 25%;"><a href="check_data_stag.html">check_data_stag</a></td>
+<td>Check that we can actually run multisynth on the data</td></tr>
+<tr><td style="width: 25%;"><a href="conformal_inf.html">conformal_inf</a></td>
+<td>Conformal inference procedure to compute p-values and point-wise confidence intervals</td></tr>
+<tr><td style="width: 25%;"><a href="conformal_inf_linear.html">conformal_inf_linear</a></td>
+<td>Conformal inference procedure to compute a confidence interval for a linear in time effect</td></tr>
+<tr><td style="width: 25%;"><a href="conformal_inf_multiout.html">conformal_inf_multiout</a></td>
+<td>Conformal inference procedure to compute p-values and point-wise confidence intervals</td></tr>
+<tr><td style="width: 25%;"><a href="covariate_balance_table.html">covariate_balance_table</a></td>
+<td>Make covariate balance table.</td></tr>
+<tr><td style="width: 25%;"><a href="augsynth_class.html">dim.augsynth</a></td>
+<td>Methods for accessing details of augsynth result object (of class augsynth)</td></tr>
+<tr><td style="width: 25%;"><a href="multisynth_class.html">dim.multisynth</a></td>
+<td>Number of units in multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="donor_table.html">donor_table</a></td>
+<td>Return a summary data frame donor units used in the model with their synthetic weights.</td></tr>
+<tr><td style="width: 25%;"><a href="augsynth_class.html">is.augsynth</a></td>
+<td>Methods for accessing details of augsynth result object (of class augsynth)</td></tr>
+<tr><td style="width: 25%;"><a href="summary.augsynth_class.html">is_summary_augsynth</a></td>
+<td>Methods for accessing details of summary.augsynth object</td></tr>
+<tr><td style="width: 25%;"><a href="jackknife_se_single.html">jackknife_se_single</a></td>
+<td>Estimate standard errors for single ASCM with the jackknife Do this for ridge-augmented synth</td></tr>
+<tr><td style="width: 25%;"><a href="kansas.html">kansas</a></td>
+<td>Economic indicators for US states from 1990-2016</td></tr>
+<tr><td style="width: 25%;"><a href="multisynth.html">multisynth</a></td>
+<td>Fit staggered synth</td></tr>
+<tr><td style="width: 25%;"><a href="synth_class.html">n_time</a></td>
+<td>Number of time points in fit data</td></tr>
+<tr><td style="width: 25%;"><a href="augsynth_class.html">n_time.augsynth</a></td>
+<td>Methods for accessing details of augsynth result object (of class augsynth)</td></tr>
+<tr><td style="width: 25%;"><a href="multisynth_class.html">n_time.multisynth</a></td>
+<td>Number of units in multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="synth_class.html">n_treated</a></td>
+<td>Number of time points in fit data</td></tr>
+<tr><td style="width: 25%;"><a href="augsynth_class.html">n_treated.augsynth</a></td>
+<td>Methods for accessing details of augsynth result object (of class augsynth)</td></tr>
+<tr><td style="width: 25%;"><a href="multisynth_class.html">n_treated.multisynth</a></td>
+<td>Number of units in multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="synth_class.html">n_unit</a></td>
+<td>Number of time points in fit data</td></tr>
+<tr><td style="width: 25%;"><a href="augsynth_class.html">n_unit.augsynth</a></td>
+<td>Methods for accessing details of augsynth result object (of class augsynth)</td></tr>
+<tr><td style="width: 25%;"><a href="multisynth_class.html">n_unit.multisynth</a></td>
+<td>Number of units in multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="permutation_plot.html">permutation_plot</a></td>
+<td>Generate a placebo plot for permutation-based inference</td></tr>
+<tr><td style="width: 25%;"><a href="placebo_distribution.html">placebo_distribution</a></td>
+<td>Get placebo distribution</td></tr>
+<tr><td style="width: 25%;"><a href="plot.augsynth.html">plot.augsynth</a></td>
+<td>Plot function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="plot.augsynth_multiout.html">plot.augsynth_multiout</a></td>
+<td>Plot function for summary function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="plot.multisynth.html">plot.multisynth</a></td>
+<td>Plot function for multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="plot.summary.augsynth.html">plot.summary.augsynth</a></td>
+<td>Plot results from summarized augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="plot.summary.augsynth_multiout.html">plot.summary.augsynth_multiout</a></td>
+<td>Plot function for summary function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="plot.summary.multisynth.html">plot.summary.multisynth</a></td>
+<td>Plot function for summary function for multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="plot_augsynth_results.html">plot_augsynth_results</a></td>
+<td>Plot results from an augsynth fit or summary</td></tr>
+<tr><td style="width: 25%;"><a href="predict.augsynth.html">predict.augsynth</a></td>
+<td>Get prediction of ATT or average outcome under control</td></tr>
+<tr><td style="width: 25%;"><a href="predict.augsynth_multiout.html">predict.augsynth_multiout</a></td>
+<td>Get prediction of ATT or average outcome under control</td></tr>
+<tr><td style="width: 25%;"><a href="predict.multisynth.html">predict.multisynth</a></td>
+<td>Get prediction of average outcome under control or ATT</td></tr>
+<tr><td style="width: 25%;"><a href="print.augsynth.html">print.augsynth</a></td>
+<td>Print function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="print.augsynth_multiout.html">print.augsynth_multiout</a></td>
+<td>Print function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="print.multisynth.html">print.multisynth</a></td>
+<td>Print function for multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="print.summary.augsynth.html">print.summary.augsynth</a></td>
+<td>Print function for summary function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="print.summary.augsynth_multiout.html">print.summary.augsynth_multiout</a></td>
+<td>Print function for summary function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="print.summary.multisynth.html">print.summary.multisynth</a></td>
+<td>Print function for summary function for multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="bootstrap_methods.html">rdirichlet_b</a></td>
+<td>Bootstrap Functions</td></tr>
+<tr><td style="width: 25%;"><a href="RMSPE.html">RMSPE</a></td>
+<td>RMSPE for treated unit</td></tr>
+<tr><td style="width: 25%;"><a href="bootstrap_methods.html">rmultinom_b</a></td>
+<td>Bootstrap Functions</td></tr>
+<tr><td style="width: 25%;"><a href="bootstrap_methods.html">rwild_b</a></td>
+<td>Bootstrap Functions</td></tr>
+<tr><td style="width: 25%;"><a href="single_augsynth.html">single_augsynth</a></td>
+<td>Fit Augmented SCM</td></tr>
+<tr><td style="width: 25%;"><a href="summary.augsynth.html">summary.augsynth</a></td>
+<td>Summary function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="summary.augsynth_multiout.html">summary.augsynth_multiout</a></td>
+<td>Summary function for augsynth</td></tr>
+<tr><td style="width: 25%;"><a href="summary.multisynth.html">summary.multisynth</a></td>
+<td>Summary function for multisynth</td></tr>
+<tr><td style="width: 25%;"><a href="time_jackknife_plus.html">time_jackknife_plus</a></td>
+<td>Jackknife+ algorithm over time</td></tr>
+<tr><td style="width: 25%;"><a href="time_jackknife_plus_multiout.html">time_jackknife_plus_multiout</a></td>
+<td>Jackknife+ algorithm over time</td></tr>
+<tr><td style="width: 25%;"><a href="treated_table.html">treated_table</a></td>
+<td>Return a summary data frame for the treated unit</td></tr>
+<tr><td style="width: 25%;"><a href="update_augsynth.html">update_augsynth</a></td>
+<td>Return a new augsynth object with specified donor units removed</td></tr>
+</table>
+</div></body></html>
