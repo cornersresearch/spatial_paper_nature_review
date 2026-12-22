@@ -52,11 +52,15 @@ library(areal)
 library(glue)
 library(patchwork)
 
+# The defaults below (serious victimizations, citywide model, h = 300) are the
+# quick demo run described in the README, about 5 minutes. The paper's four
+# runs are listed in the README.
+
 # Folder of KDE files to model. The folder name tells the 08_* scripts which
 # outcome it is (folder names containing "vr" are treated as homicides and
 # non-fatal shootings).
-# kde_dir <- "data/kde_results_through_2026/kde_vr_2026-06-04_01-33"
-kde_dir <- "data/kde_results_through_2026/kde_crimes_2026-07-01"
+kde_dir <- "data/kde_results_through_2026/kde_vr_2026-06-04_01-33"
+# kde_dir <- "data/kde_results_through_2026/kde_crimes_2026-07-01"
 
 # Folder where all model results are saved
 output_path <- "results/model_results"
@@ -75,7 +79,7 @@ hex_res <- 9
 
 # Set this to TRUE to fit models by geo groups with sub time cohorts (main
 # text); FALSE fits the citywide time-cohort model (supplement)
-fit_geo_groups <- TRUE
+fit_geo_groups <- FALSE
 
 # Set number minimum number of post intervention months available to be included
 # in the study
@@ -93,7 +97,7 @@ n_boot <- 1000
 #   h_filter <- 300           fit only the main specification (fast, for testing)
 #   h_filter <- c(100, 300)   fit a subset of bandwidths
 #   h_filter <- NULL          fit every bandwidth available in kde_dir
-h_filter <- NULL
+h_filter <- 300
 
 source("02_functions.R")
 

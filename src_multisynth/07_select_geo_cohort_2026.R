@@ -17,16 +17,6 @@ geo_groups <- cvi_map %>%
     group_communities = glue::glue_collapse(sort(unique(community)), sep = ", ")
   ) %>%
   ungroup() %>%
-
-  # Boundary-specific cleaning: with the real CVI boundaries, a handful of
-  # coverage-area records are dropped here after visual inspection. These are
-  # later boundary revisions that add nothing but slivers, clippings along an
-  # existing boundary, or a block or two of railroad tracks or highway (the
-  # result of boundaries being drawn inconsistently over time), so they are too
-  # small to model as their own cohort. Those filters name specific
-  # organizations and areas, so they are omitted here; the synthetic map has
-  # no slivers to remove.
-
   # Drop cohorts with fewer than min_post_months (set in main) of
   # post-intervention data. Post months are counted inclusive of the start
   # month through the month before event_end_date (the last month kept in
